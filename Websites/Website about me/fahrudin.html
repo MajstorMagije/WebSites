@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="bs-BA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="cash_2024380.png">
+
+    <title>FAHRUDIN</title>
+
+    <style>
+       
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #1a1a1a; 
+            color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-image: url(https://images.rawpixel.com/image_800/cHJpdmF0ZS9zdGF0aWMvaW1hZ2VzL3dlYnNpdGUvMjAyMi0wNS9wZDQzLTUtODUtcGxveS0wMV8xLmpwZw.jpg);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-section {
+            height: 100%; 
+            position: relative; 
+            overflow: hidden;
+            border-bottom: 5px solid #ff4500;
+        }
+
+        .hero-image-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1; 
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            background-image: url('https://static.klix.ba/media/images/vijesti/b_160903056.jpg?v=1'); 
+            background-size: cover; 
+            background-position: center center;
+            transition: transform 0.5s ease-in-out, filter 0.5s ease-in-out;
+            filter: brightness(0.7) grayscale(0.2); 
+        }
+        
+        .hero-image-link:hover .hero-image {
+            transform: scale(1.05); 
+            filter: brightness(0.9) grayscale(0); 
+            cursor: pointer;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2; 
+            text-align: center;
+            color: white;
+            padding-top: 100px; 
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-content h1 {
+            font-size: 4em;
+            color: #ff4500; 
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-style: italic;
+            font-size: 1.2em;
+            color: #ccc;
+        }
+
+        .section-title {
+            margin: 40px 0 20px;
+            padding: 10px;
+            text-align: center;
+            border: 2px solid;
+            display: inline-block;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .ring {
+            border-color: #ff4500;
+            background-color: rgba(255, 69, 0, 0.1);
+        }
+
+        .actor {
+            border-color: #00bfff;
+            background-color: rgba(0, 191, 255, 0.1);
+        }
+
+        .bio-content {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start; 
+        }
+        
+        .bio-text {
+            flex: 2; 
+            order: 1; 
+        }
+
+        .boyka-image-side {
+            flex: 1; 
+            padding-top: 30px;
+            order: 2; 
+        }
+        
+        .boyka-image-side img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            border: 3px solid #ff4500; 
+            box-shadow: 0 0 15px rgba(255, 69, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .boyka-image-side img:hover {
+            transform: scale(1.03);
+        }
+        
+        .info-table {
+            margin-bottom: 30px;
+            border: 1px solid #444;
+        }
+
+        .info-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table th, .info-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #444;
+        }
+
+        .info-table th {
+            background-color: #444;
+            color: #f0f0f0;
+            width: 30%;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .timeline-item {
+            flex: 1;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.4);
+        }
+
+        .prison {
+            background-color: #333;
+            border-top: 4px solid #ff4500;
+        }
+
+        .mma {
+            background-color: #333;
+            border-top: 4px solid #ff4500;
+        }
+
+        .style {
+            background-color: #333;
+            border-top: 4px solid #ff4500;
+        }
+
+        .timeline-title {
+            color: #ff4500;
+            margin-top: 0;
+        }
+
+        .adkins-info {
+             margin-top: 50px;
+        }
+
+        .adkins-details {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        
+        .adkins-image-wrapper {
+            flex: 0 0 200px; 
+            order: 1; 
+            align-self: flex-start; 
+        }
+        
+        .adkins-image-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            border: 3px solid #00bfff; 
+            box-shadow: 0 0 15px rgba(0, 68, 255, 0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .adkins-image-wrapper img:hover {
+            transform: scale(1.05);
+        }
+
+        .details-text-wrapper {
+             
+             flex: 1;
+             display: flex;
+             gap: 40px;
+             order: 2; 
+        }
+        
+        .details-text {
+            flex: 2;
+            padding-right: 20px;
+            border-right: 1px dashed #555;
+            text-align: justify;
+        }
+
+        .details-table {
+            flex: 1;
+        }
+
+        tr:hover {
+            background-color: #5a2400
+        }
+
+        .details-table h4 {
+            color: #00bfff;
+            margin-top: 0;
+            border-bottom: 1px solid #555;
+            padding-bottom: 5px;
+        }
+
+        .details-table ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .details-table li {
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .details-table li::before {
+            content: "•";
+            color: #00bfff;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #0d0d0d;
+            color: #555;
+            margin-top: 40px;
+            font-size: 0.8em;
+        }
+        
+        @media (max-width: 900px) {
+            .bio-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .bio-text, .boyka-image-side {
+                order: initial;
+                flex: 1;
+                width: 100%;
+            }
+            .boyka-image-side {
+                padding-top: 10px;
+                max-width: 400px;
+            }
+            
+             .adkins-details {
+                flex-direction: column;
+                align-items: center;
+            }
+            .adkins-image-wrapper {
+                flex: 1;
+                width: 100%;
+                max-width: 300px; 
+                order: initial;
+            }
+             .details-text-wrapper {
+                 flex-direction: column;
+                 order: initial;
+             }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content { padding-top: 50px; }
+            .hero-content h1 { font-size: 2.5em; }
+            .timeline {
+                flex-direction: column;
+            }
+            .details-text {
+                border-right: none;
+                border-bottom: 1px dashed #555;
+                padding-right: 0;
+                padding-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <a href="https://imovinapoliticara.cin.ba/politicari/5476/" target="_blank" class="hero-image-link">
+            <div class="hero-image" role="img" aria-label="Fahrudin"></div>
+        </a>
+
+        <div class="hero-content">
+            <h1>FAHRUDIN - ŽIVOTNA BORBA</h1>
+            <p>"Moja je borba moj dar od Boga."</p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section class="boyka-bio">
+            <h2 class="section-title ring">Život u Borbi: Politčka senzacija</h2>
+
+            <div class="bio-content">
+                
+                <div class="bio-text">
+                    <div class="info-table">
+                         <table>
+                            <tr><th>Puno ime</th><td>Fahrudin Galijašević</td></tr>
+                            <tr><th>Nadimak</th><td>Politička senzacija</td></tr>
+                            <tr><th>Borilački stil</th><td>Bacanje para na sirotinju</td></tr>
+                            <tr><th>Glumac</th><td>Edin Ćehović</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="boyka-image-side">
+                  <a href="https://www.jabuka.tv/fahrudin-radoncic-podnosi-ostavku-na-mjesto-ministra-sigurnosti-bih/" target="blank" > <img src="https://media.jutarnji.hr/images/live-multimedia/binary/2020/1/3/17/radoncic2-290909.jpg" alt="Slika gospodina Fahrudina na balkonu zgrade i iza se vidi Sarajevo" /> </a>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item prison">
+                    <h3 class="timeline-title">I. Mladost i početak karijere</h3>
+                    <p>Fahrudin se rodio 24. maja 1957. u Crnoj Gori. Politikom se počeo baviti rano kao član Saveza komunista Crne Gore. Bio je izvršni tajnik Republičke organizacije Saveza komunista u Podgorici do 1988. U 19. godini počinje se baviti novinarstvom, a s 23 godine postao je urednik republičkog lista za mlade 'Omladinski pokret u Podgorici. Od 1989. do početka rata u Bosni i Hercegovini radio je kao dopisnik iz Crne Gore za zagrebački list Danas. Objavio je 1990. knjigu 10 000 dana robije - životopis Adema Demaçija, Albanca koji je u zatvorima SFR Jugoslavije proveo 28 godina zbog borbe za neovisnost Kosova. Iste se godine iz Podgorice preselio u Sarajevo gdje je 1991. osnovao izdavačku kuću "Avaz".</p>
+                </div>
+                <div class="timeline-item mma">
+                    <h3 class="timeline-title">II. Pritvor i uhićenje</h3>
+                    <p>Pod optužbom da je izvršio pritisak na svjedoka u procesu protiv kosovskog rasturača droge i mafijaša Nasera Kelmendija, koji je bio umiješan u ubojstvo Ramiza Delalića, Fahrudin Galijašević je uhićen u Sarajevu 26. januara 2016. godine. Sud Bosne i Hercegovine odredio mu je jednomjesečni pritvor. Galijašević je 16. maja 2018. godine oslobođen po svim točkama optužnice pred Sudom Bosne i Hercegovine.</p>
+                </div>
+                <div class="timeline-item style">
+                    <h3 class="timeline-title">III. Utjecaj</h3>
+                    <p>Fahrudin je osnovao <strong>Dnevni avaz</strong>, portal za vijesti, te je osnovao stranku <strong>Savez za bolju budućnost Bosne i Hercegovine.</strong> Kandidovao se za bošnjačkog člana Predsjedništva Bosne i Hercegovine, ali nije pobijedio, imao je 142 387 glasova (30,5%). Bio je ministar sigurnosti Bosne i Hercegovine od 20. aprila 2012. do 29. aprila 2014. Među najboljim je poduzetnika Bosne i Hercegovine.</p>
+                </div>
+            </div>
+        </section>
+        
+
+        <section class="adkins-info">
+            <h2 class="section-title actor">Glumac: Edin Ćehović</h2>
+            
+            <div class="adkins-details">
+                <div class="adkins-image-wrapper">
+                <a href="hhttps://www.facebook.com/edin.cehovic.2025" target="blank" ><img src="crnac.jpg" alt="slika Edina Ćehovića"> </a>
+                </div>
+
+                <div class="details-text-wrapper">
+                    <div class="details-text">
+                        <h3>Kratka Biografija</h3>
+                        <p><strong>Rođen 24. maja 2007. u Tuzli. Trenutno je učenik srednje elektrotehničke škole u Tuzli, smijer tehničar računarstva. Plavi je pojas u brazilskoj džiju džici (Brazilian jiu jitsu). Bivši je kapiten druge postave pretpionira fudbalskog kluba "Sloboda", generacija 2007/08. Zavšrni je razred srednje škole, te je spreman za nove životne obaveze i izazove. Uloga Fahrudina Galijaševića mu je dala širu prepoznatljivost na regionu. </strong></p>
+                    </div>
+                    <div class="details-table">
+                        <h4>Nagrade</h4>
+                        <ul>
+                            <li><strong>Učešće na gradskom takmičenju iz fizike </strong></li>
+                            <li><strong>Zlatna medalja na turniru BFC 4 (Bosnian Fighting Championship)</strong></li>
+                            <li><strong>Učešće na takmičenju "Klokan"</strong></li>
+                            <li><strong>Naučeno arapsko pismo, 2024. godine</strong></li>
+                            <li><strong>Proučena prva hatma, 2025. godine</strong></li>
+                            <li><strong>Učešće na takmičenju "Pod nebom vedre vjere", 2023. godine</strong></li>
+                            <li><strong>Mnogobrojne medalje sa ekipom fudbalskog kluba "Sloboda"</strong></li>
+                    
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025. Fiktivna stranica: Inicijativa u Fahrudinovu čast.</p>
+    </footer>
+</body>
+</html>

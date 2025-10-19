@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurs Islama Tuzla - Početna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Opšti Reseti */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333; /* Tamna boja teksta */
+        }
+
+        .container {
+            width: 80%;
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        /* Header/Navigacija */
+        header {
+            background: #004d40; /* Tamnozelena boja za zaglavlje */
+            color: #fff;
+            padding: 1rem 0;
+        }
+
+        header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+        }
+
+        header ul {
+            list-style: none;
+            display: flex;
+        }
+
+        header ul li {
+            margin-left: 20px;
+        }
+
+        header ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: background 0.3s;
+        }
+
+        header ul li a:hover {
+            background: #00796b; /* Svjetlija zelena na hover */
+            border-radius: 5px;
+        }
+
+        /* Dugmad (Buttons) */
+        .btn-prijava {
+            background: #ffb300; /* Žuta boja za naglašavanje prijave */
+            color: #000 !important;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .btn-glavni {
+            display: inline-block;
+            background: #00796b;
+            color: #fff !important;
+            padding: 1rem 2rem;
+            margin-top: 20px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn-glavni:hover {
+            background: #004d40;
+        }
+
+        /* Hero Sekcija */
+        #hero {
+            /* Zamijenite 'pozadina_hero.jpg' vašom slikom za najbolji efekat */
+            background: #004d40 url('pozadina_hero.jpg') no-repeat center center/cover; 
+            color: #fff;
+            text-align: center;
+            padding: 100px 0;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #hero .container {
+            background: rgba(0, 0, 0, 0.5); /* Polu-transparentna pozadina za tekst */
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        #hero h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+        }
+
+        /* Opšte Sekcije */
+        section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .sekcija-svijetla {
+            background: #f4f4f4; /* Svjetlija siva pozadina */
+        }
+
+        section h3 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #004d40;
+        }
+
+        /* Grid za Kartice */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .kartica {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .kartica h4 {
+            color: #00796b;
+            margin-bottom: 10px;
+        }
+
+        /* Program Sekcija */
+        #program {
+            background-color: #e0f2f1; /* Vrlo svjetla zelena za program */
+        }
+
+        .tabela-raspored {
+            background: #fff;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 20px auto;
+            text-align: left;
+        }
+
+        .tabela-raspored ul {
+            list-style-type: none;
+        }
+
+        .tabela-raspored li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tabela-raspored .napomena {
+            margin-top: 20px;
+            color: #e53935;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #ffb300;
+            text-decoration: none;
+        }
+
+        /* Media Queries (Prilagođavanje za mobitele) */
+        @media (max-width: 768px) {
+            header nav {
+                flex-direction: column;
+            }
+
+            header ul {
+                margin-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            header ul li {
+                margin: 5px 10px;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr; /* Kartice jedna ispod druge */
+            }
+
+            #hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <h1>Kurs Islama Tuzla</h1>
+            <ul>
+                <li><a href="#o-kursu">O Kursu</a></li>
+                <li><a href="#program">Program</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+                <li><a href="#" class="btn-prijava">Prijava</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h2>Duhovni i Intelektualni Razvoj</h2>
+            <p>Pridružite nam se na putovanju kroz osnove islamskog učenja u srcu Tuzle. Novi ciklus upisa je otvoren!</p>
+            <a href="#" class="btn-glavni">Prijavi se odmah!</a>
+        </div>
+    </section>
+
+    <section id="o-kursu" class="sekcija-svijetla">
+        <div class="container">
+            <h3>Šta Nudimo?</h3>
+            <div class="grid-3">
+                <div class="kartica">
+                    <h4>Temelji Vjerovanja</h4>
+                    <p>Detaljno učenje Akaida, ključnih aspekata islamskog vjerovanja i spoznaje Boga.</p>
+                </div>
+                <div class="kartica">
+                    <h4>Kur'an i Hadis</h4>
+                    <p>Tefsir odabranih sura i učenje osnova Hadisa za bolje razumijevanje prakse Poslanika, a.s.</p>
+                </div>
+                <div class="kartica">
+                    <h4>Fikh i Etika</h4>
+                    <p>Praktični fikh (propisi) za svakodnevni život muslimana/ke, uz fokus na islamsku etiku i ahlak.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="program">
+        <div class="container">
+            <h3>Program i Raspored</h3>
+            <p>Kurs traje 4 semestra (dvije godine) s predavanjima dva puta sedmično.</p>
+            <div class="tabela-raspored">
+                <ul>
+                    <li>**I Semestar:** Akaid i Osnovni Fikh</li>
+                    <li>**II Semestar:** Sira (Život Poslanika, a.s.) i Kur'anske teme</li>
+                    <li>**III Semestar:** Islamska Etika i Kultura</li>
+                    <li>**IV Semestar:** Aktuelne Teme i Završni Rad</li>
+                </ul>
+                <p class="napomena">**Napomena:** Novi semestar počinje 15. oktobra 2025. Prijave traju do 10. oktobra.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontakt" class="sekcija-svijetla">
+        <div class="container">
+            <h3>Kontakt i Lokacija</h3>
+            <p>Za sva pitanja, budite slobodni da nas kontaktirate.</p>
+            <p><strong>Lokacija:</strong> [Unesite punu adresu u Tuzli, npr. Turalibegova 25B]</p>
+            <p><strong>E-mail:</strong> info@kursislama.ba</p>
+            <p><strong>Telefon:</strong> +387 35 XXX-XXX</p>
+            </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Kurs Islama Tuzla. Sva prava zadržana.</p>
+            <p>Pratite nas na <a href="https://www.instagram.com/kurs_islama/" target="_blank">Instagramu</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Ovdje se dodaje funkcionalnost glatkog skrolanja (smooth scrolling)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        console.log("Web stranica Kurs Islama je spremna.");
+    </script>
+
+</body>
+</html>

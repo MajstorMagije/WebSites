@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="champion-belt_5905281.png">
+
+    <title>Yuri Boyka</title>
+
+    <style>
+       
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #1a1a1a; 
+            color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-section {
+            height: 100%; 
+            position: relative; 
+            overflow: hidden;
+            border-bottom: 5px solid #ff4500;
+        }
+
+        .hero-image-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1; 
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            background-image: url('hero_pozadina.jpg'); 
+            background-size: cover; 
+            background-position: center center;
+            transition: transform 0.5s ease-in-out, filter 0.5s ease-in-out;
+            filter: brightness(0.7) grayscale(0.2); 
+        }
+        
+        .hero-image-link:hover .hero-image {
+            transform: scale(1.05); 
+            filter: brightness(0.9) grayscale(0); 
+            cursor: pointer;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2; 
+            text-align: center;
+            color: white;
+            padding-top: 100px; 
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-content h1 {
+            font-size: 4em;
+            color: #ff4500; 
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-style: italic;
+            font-size: 1.2em;
+            color: #ccc;
+        }
+
+        .section-title {
+            margin: 40px 0 20px;
+            padding: 10px;
+            text-align: center;
+            border: 2px solid;
+            display: inline-block;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .ring {
+            border-color: #ff4500;
+            background-color: rgba(255, 69, 0, 0.1);
+        }
+
+        .actor {
+            border-color: #00bfff;
+            background-color: rgba(0, 191, 255, 0.1);
+        }
+
+        .bio-content {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start; 
+        }
+        
+        .bio-text {
+            flex: 2; 
+            order: 1; 
+        }
+
+        .boyka-image-side {
+            flex: 1; 
+            padding-top: 30px;
+            order: 2; 
+        }
+        
+        .boyka-image-side img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            border: 3px solid #ff4500; 
+            box-shadow: 0 0 15px rgba(255, 69, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .boyka-image-side img:hover {
+            transform: scale(1.03);
+        }
+        
+        .info-table {
+            margin-bottom: 30px;
+            border: 1px solid #444;
+        }
+
+        .info-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table th, .info-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #444;
+        }
+
+        .info-table th {
+            background-color: #444;
+            color: #f0f0f0;
+            width: 30%;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .timeline-item {
+            flex: 1;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.4);
+        }
+
+        .prison {
+            background-color: #333;
+            border-top: 4px solid #ff4500;
+        }
+
+        .mma {
+            background-color: #333;
+            border-top: 4px solid #ff4500;
+        }
+
+        .style {
+            background-color: #333;
+            border-top: 4px solid #ff4500;
+        }
+
+        .timeline-title {
+            color: #ff4500;
+            margin-top: 0;
+        }
+
+        .adkins-info {
+             margin-top: 50px;
+        }
+
+        .adkins-details {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        
+        .adkins-image-wrapper {
+            flex: 0 0 200px; 
+            order: 1; 
+            align-self: flex-start; 
+        }
+        
+        .adkins-image-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            border: 3px solid #00bfff; 
+            box-shadow: 0 0 15px rgba(0, 68, 255, 0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .adkins-image-wrapper img:hover {
+            transform: scale(1.05);
+        }
+
+        .details-text-wrapper {
+             
+             flex: 1;
+             display: flex;
+             gap: 40px;
+             order: 2; 
+        }
+        
+        .details-text {
+            flex: 2;
+            padding-right: 20px;
+            border-right: 1px dashed #555;
+        }
+
+        .details-table {
+            flex: 1;
+        }
+
+        tr:hover {
+            background-color: #5a2400
+        }
+
+        .details-table h4 {
+            color: #00bfff;
+            margin-top: 0;
+            border-bottom: 1px solid #555;
+            padding-bottom: 5px;
+        }
+
+        .details-table ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .details-table li {
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .details-table li::before {
+            content: "•";
+            color: #00bfff;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #0d0d0d;
+            color: #555;
+            margin-top: 40px;
+            font-size: 0.8em;
+        }
+        
+        @media (max-width: 900px) {
+            .bio-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .bio-text, .boyka-image-side {
+                order: initial;
+                flex: 1;
+                width: 100%;
+            }
+            .boyka-image-side {
+                padding-top: 10px;
+                max-width: 400px;
+            }
+            
+             .adkins-details {
+                flex-direction: column;
+                align-items: center;
+            }
+            .adkins-image-wrapper {
+                flex: 1;
+                width: 100%;
+                max-width: 300px; 
+                order: initial;
+            }
+             .details-text-wrapper {
+                 flex-direction: column;
+                 order: initial;
+             }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content { padding-top: 50px; }
+            .hero-content h1 { font-size: 2.5em; }
+            .timeline {
+                flex-direction: column;
+            }
+            .details-text {
+                border-right: none;
+                border-bottom: 1px dashed #555;
+                padding-right: 0;
+                padding-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <a href="https://the-undisputed.fandom.com/wiki/Yuri_Boyka" target="_blank" class="hero-image-link">
+            <div class="hero-image" role="img" aria-label="Yuri Boyka"></div>
+        </a>
+
+        <div class="hero-content">
+            <h1>Yuri Boyka: Najkompletniji Borac na Svijetu</h1>
+            <p>"Moja je borba moj dar od Boga."</p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section class="boyka-bio">
+            <h2 class="section-title ring">Život u Borbi: Put Iskupljenja</h2>
+
+            <div class="bio-content">
+                
+                <div class="bio-text">
+                    <div class="info-table">
+                         <table>
+                            <tr><th>Puno ime</th><td>Yuri Boyka</td></tr>
+                            <tr><th>Nadimak</th><td>Najkompletniji borac na svijetu</td></tr>
+                            <tr><th>Borilački stil</th><td>MMA (fokus na akrobatske udarce nogama)</td></tr>
+                            <tr><th>Glumac</th><td>Scott Adkins</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="boyka-image-side">
+                  <a href="https://www.youtube.com/watch?v=eJftr-v_Jag" target="blank" > <img src="u_borbi.webp" alt="Slika gospodina Fahrudina kako izlazi iz automobila" /> </a>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item prison">
+                    <h3 class="timeline-title">I. Zatvor: Vrijeme Ponosa i Pada</h3>
+                    <p>Boykin put započeo je u ruskom zatvoru, gdje je postao neprikosnoveni prvak podzemnih borbi. Borio se protiv Georgea "Iceman" Chambersa, a kasnije i za slobodu na međunarodnom zatvorskom turniru "Coalesce".</p>
+                </div>
+                <div class="timeline-item mma">
+                    <h3 class="timeline-title">II. Izvan Zidova: Potraga za Spasom</h3>
+                    <p>Nakon izlaska, slučajno ubija protivnika Viktora, što ga tjera na put iskupljenja. Borio se u ilegalnom klubu kriminalca Zouraba kako bi otkupio dug Viktorove udovice Alme.</p>
+                </div>
+                <div class="timeline-item style">
+                    <h3 class="timeline-title">III. Borilački Stil i Vještine</h3>
+                    <p>Kombinacija Taekwondoa, Kickboxinga i hrvanja. Njegov zaštitni znak su spektakularni i moćni akrobatski udarci nogama, praćeni nepopustljivom voljom.</p>
+                </div>
+            </div>
+        </section>
+        
+
+        <section class="adkins-info">
+            <h2 class="section-title actor">Glumac: Scott Adkins</h2>
+            
+            <div class="adkins-details">
+                <div class="adkins-image-wrapper">
+                <a href="https://en.wikipedia.org/wiki/Scott_Adkins" target="blank" ><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Stuttgart_2023_-Comic_Con_Germany-_Scott_Adkins-_by-RaBoe_013_%28cropped%29.jpg/960px-Stuttgart_2023_-Comic_Con_Germany-_Scott_Adkins-_by-RaBoe_013_%28cropped%29.jpg" alt="Slika Scott Adkinsa" /> </a>
+                </div>
+
+                <div class="details-text-wrapper">
+                    <div class="details-text">
+                        <h3>Kratka Biografija</h3>
+                        <p>Rođen 17. juna 1976. u Engleskoj. Od malih nogu trenirao borilačke vještine (Taekwondo, Kickboxing). Nakon manjih uloga u Hong Kongu, uloga <b>Boyke</b> mu je donijela globalnu prepoznatljivost kao jednoj od najvećih modernih akcionih zvijezda.</p>
+                    </div>
+                    <div class="details-table">
+                        <h4>Odabrana Filmografija</h4>
+                        <ul>
+                            <li>Undisputed II: Last Man Standing (2006)</li>
+                            <li>The Bourne Ultimatum (2007)</li>
+                            <li>Undisputed III: Redemption (2010)</li>
+                            <li>The Expendables 2 (2012)</li>
+                            <li>Boyka: Undisputed (2017)</li>
+                            <li>Ip Man 4: The Finale (2019)</li>
+                            <li>John Wick: Chapter 4 (2023)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025. Fiktivna stranica: Inicijativa u Boykinu čast.</p>
+    </footer>
+</body>
+</html>

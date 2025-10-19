@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="https://etstuzla.skolatk.edu.ba/">
+    <title>Elektrotehnička škola Tuzla</title>
+    <meta name="description" content="Elektrotehnička škola Tuzla" />
+    <meta name="keywords" content="elektrotehnička, škola, tuzla, web, apps, aplikacije, programiranje" />
+    <link href="cimage/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Light Mode varijable */
+            --primary-blue: #2268af;
+            --dark-blue: #003064;
+            --light-bg: #f7f7f7;
+            --white: #ffffff;
+            --text-color: #333333;
+            --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            --border-color: #eee;
+        }
+
+        /* Dark Mode ključne promjene */
+        body.dark-mode {
+            --light-bg: #121212;
+            --white: #1e1e1e;
+            --text-color: #e0e0e0;
+            --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            --border-color: #333333;
+            --primary-blue: #4fa0d8; /* Svjetlija plava za kontrast */
+            --dark-blue: #2a699c;
+        }
+        
+        /* Osnovni stilovi i reset */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 16px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        .header {
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            padding: 10px 0;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo img {
+            max-width: 100%;
+            height: 130px; 
+            width: auto;
+        }
+
+        .header-banner {
+            max-width: 250px;
+        }
+        .header-banner img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* NAVIGACIJA */
+        .navigation {
+            background-color: var(--primary-blue);
+            margin-top: 10px;
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .nav-list > li {
+            position: relative;
+        }
+
+        .nav-list > li > a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: background-color 0.3s;
+        }
+
+        .nav-list > li:hover > a, .nav-list > li.active > a {
+            background-color: var(--dark-blue);
+        }
+
+        .sub-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--dark-blue);
+            list-style: none;
+            padding: 0;
+            z-index: 10;
+            min-width: 200px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .nav-list > li:hover .sub-menu {
+            display: block;
+        }
+
+        .sub-menu a {
+            padding: 10px 20px;
+            color: var(--white);
+            display: block;
+            text-decoration: none;
+            font-weight: 400;
+        }
+
+        .sub-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* MAIN CONTENT LAYOUT */
+        .content-layout {
+            display: flex;
+            gap: 30px;
+            padding: 30px 0 0 0;
+        }
+        
+        /* Full width block wrapper */
+        .secondary-content-layout {
+            padding: 30px 0;
+        }
+
+
+        .main-col {
+            flex: 2; 
+        }
+
+        .sidebar-col {
+            flex: 1; 
+        }
+
+        .content-box {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 10px 15px;
+            margin: 0 0 20px 0;
+            border-radius: 4px;
+        }
+        
+        .content-box .section-header {
+             margin: -20px -20px 20px -20px;
+             border-radius: 8px 8px 0 0;
+        }
+
+        .section-header i {
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+
+        /* VIJESTI STILOVI */
+        .news-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .news-image {
+            width: 150px;
+            height: 100px;
+            flex-shrink: 0;
+            margin-right: 15px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .news-item:hover .news-image img {
+            transform: scale(1.05);
+        }
+
+        .news-title a {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            text-decoration: none;
+        }
+        body.dark-mode .news-title a {
+            color: var(--primary-blue);
+        }
+
+
+        .news-text {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            margin-top: 5px;
+        }
+
+        .news-link a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        /* SIDEBAR (Dodaci) */
+        .top-utilities {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        .social-icons img {
+            width: 32px;
+            height: 32px;
+            transition: opacity 0.3s;
+        }
+        .social-icons a:hover img {
+            opacity: 0.8;
+        }
+
+        .search-form {
+            display: flex;
+        }
+        .search-form input[type="text"] {
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px 0 0 4px;
+            width: 150px;
+            background-color: var(--white);
+            color: var(--text-color);
+        }
+        .search-form input[type="submit"] {
+            padding: 8px 15px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        .counter p {
+            font-size: 0.9rem;
+            margin: 5px 0;
+        }
+        .counter span {
+            font-weight: 700;
+            color: var(--dark-blue);
+            transition: color 0.3s;
+        }
+        
+        /* Dark Mode Toggle Button */
+        #dark-mode-toggle {
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--dark-blue);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+            padding: 5px;
+            margin-left: 10px;
+        }
+
+        body.dark-mode #dark-mode-toggle {
+            color: var(--primary-blue);
+        }
+        
+        .utility-group {
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Video Sekcije */
+        .video-embed {
+            margin-bottom: 20px;
+        }
+        .video-embed iframe {
+            width: 100%;
+            height: 250px;
+            border: none;
+            border-radius: 4px;
+        }
+
+        /* =================================== */
+        /* == NOVO DODANI SEKCIJE STILOVI == */
+        /* =================================== */
+
+        /* Ministarstvo Block */
+        .ministarstvo-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .ministarstvo-block img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        .ministarstvo-text {
+            padding: 20px;
+            color: var(--dark-blue);
+            font-size: 1.1rem;
+            font-style: italic;
+            background-color: var(--white); 
+            border-left: 5px solid var(--primary-blue);
+            border-radius: 4px;
+            box-shadow: var(--box-shadow);
+        }
+        body.dark-mode .ministarstvo-text {
+            background-color: var(--white);
+            color: #f0f0f0;
+        }
+
+
+        /* Link Grid Blocks (Projekti, Promjena) */
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 15px 0;
+        }
+
+        .link-grid a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 120px;
+            background: var(--white);
+            color: var(--dark-blue);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 8px;
+            transition: background-color 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            padding: 10px;
+        }
+
+        .link-grid a:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode .link-grid a {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+        body.dark-mode .link-grid a:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* Zanimanja Grid (Zašto ETS?) */
+        .zanimanja-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 15px 0;
+        }
+
+        .zanimanja-link {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            background: var(--white);
+            text-decoration: none;
+            color: var(--dark-blue);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        body.dark-mode .zanimanja-link {
+            color: var(--primary-blue);
+        }
+
+        .zanimanja-link:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .zanimanja-link img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .zanimanja-link span {
+            padding: 15px 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            background-color: var(--light-bg);
+            transition: background-color 0.3s;
+        }
+        body.dark-mode .zanimanja-link span {
+            background-color: #333;
+            color: var(--primary-blue);
+        }
+
+
+        /* Obavijesti List (Simple) */
+        .obavijesti-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        .obavijesti-list li {
+            background-color: var(--white);
+            border-radius: 4px;
+            padding: 12px 15px;
+            transition: background-color 0.3s;
+            border-left: 4px solid var(--primary-blue);
+            height: 100%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .obavijesti-list li:hover {
+            background-color: var(--border-color);
+        }
+
+        body.dark-mode .obavijesti-list li {
+            background-color: var(--white);
+        }
+
+        body.dark-mode .obavijesti-list li:hover {
+            background-color: #444;
+        }
+
+        .obavijesti-list a {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            height: 100%;
+        }
+
+        .obavijesti-list span.date {
+            font-weight: 400;
+            color: #777;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        
+        body.dark-mode .obavijesti-list span.date {
+            color: #999;
+        }
+
+        /* Kontakt Block */
+        .kontakt-block {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .kontakt-info {
+            padding: 15px 0;
+            font-size: 1rem;
+        }
+
+        .kontakt-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .kontakt-info i {
+            color: var(--primary-blue);
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+        .kontakt-map iframe {
+            width: 100%;
+            height: 350px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Partneri Block */
+        .partneri-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .partneri-grid img {
+            max-height: 80px;
+            width: auto;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: filter 0.3s, opacity 0.3s;
+        }
+
+        .partneri-grid img:hover {
+            filter: none;
+            opacity: 1;
+        }
+
+        body.dark-mode .partneri-grid img {
+            filter: grayscale(100%) brightness(0) invert(100%); /* Bijeli logos u Dark Mode */
+            opacity: 0.7;
+        }
+        body.dark-mode .partneri-grid img:hover {
+            filter: none;
+            opacity: 1;
+        }
+
+        /* Media Queries for new blocks */
+        @media (max-width: 992px) {
+            .ministarstvo-block {
+                grid-template-columns: 1fr;
+            }
+            .ministarstvo-block img {
+                order: -1; 
+            }
+            .kontakt-block {
+                grid-template-columns: 1fr;
+            }
+            .obavijesti-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .link-grid {
+                grid-template-columns: 1fr;
+            }
+            .zanimanja-grid {
+                grid-template-columns: 1fr;
+            }
+            .zanimanja-link img {
+                height: 150px;
+            }
+            .obavijesti-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 576px) {
+            .ministarstvo-block {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="main-wrap">
+
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo">
+                        <img src="cimage/image-18.png" alt="Elektrotehnička škola Tuzla Logo">
+                    </div>
+                    
+                    <div class="header-banner">
+                        <a href="banner/click/1" target="_blank">
+                            <img src="cimage/banner/image-1.png" alt="Banner">
+                        </a>
+                    </div>
+                </div>
+
+                <nav class="navigation">
+                    <ul class="nav-list">
+                        <li class="active"><a href="home">Početna</a></li>
+                        <li>
+                            <a href="o-skoli">O školi</a>
+                            <ul class="sub-menu">
+                                <li><a href="historijat-skole">Historijat škole</a></li>
+                                <li><a href="organizacija-nastave">Organizacija nastave</a></li>
+                                <li><a href="broj-ucenika">Broj učenika</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="zanimanja-i-smjerovi">Zanimanja i smjerovi</a></li>
+                        <li><a href="uposlenici">Uposlenici</a></li>
+                        <li><a href="raspored">Raspored</a></li>
+                        <li><a href="galerija">Galerija</a></li>
+                        <li>
+                            <a href="organi-tijela">Organi / Tijela</a>
+                            <ul class="sub-menu">
+                                <li><a href="skolski-odbor">Školski odbor</a></li>
+                                <li><a href="nastavnicko-vijece">Nastavničko vijeće</a></li>
+                                <li><a href="vijece-roditelja">Vijeće roditelja</a></li>
+                                <li><a href="vijece-ucenika">Vijeće učenika</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="akti">Akti</a></li>
+                        <li><a href="https://enastava.etstuzla.edu.ba/moodle30/" target="_blank">ENASTAVA</a></li>
+                        <li><a href="http://217.76.52.14:8508/" target="_blank">AI asistent</a></li>
+                        <li><a href="kontakt">Kontakt</a></li>
+                    </ul>
+                </nav>
+            </header>
+            <div class="content">
+                
+                <section class="content-box">
+                    <div class="top-utilities">
+                        
+                        <div class="social-icons">
+                            <a target="_blank" href="https://www.facebook.com/ETSTZ"><img src="images/social/facebook.png" alt="Facebook"></a>
+                            <a target="_blank" href="https://www.youtube.com/@elektrotehnickaskolatuzla1788"><img src="images/social/youtube.png" alt="YouTube"></a>
+                            <a target="" href="mailto:ets.tuzla@montk.gov.ba"><img src="images/social/mail.png" alt="Mail"></a>
+                        </div>
+                        
+                        <div class="utility-group">
+                            <div class="search-form" style="margin-right: 20px;">
+                                <form action="search" method="post">
+                                    <input type="text" value="" name="search" placeholder="Pretraži..." />
+                                    <input type="submit" value="Pretraga" class="button" />
+                                </form>
+                            </div>
+                            
+                            <div class="counter">
+                                <p>Online: <span class="CL-count-value">1</span></p>
+                                <p>Posjeta: <span class="CL-count-value">42303</span></p>
+                            </div>
+                            
+                            <button id="dark-mode-toggle" title="Prebaci na Tamni/Svijetli način rada">
+                                <i class="fas fa-moon"></i>
+                            </button>
+                            </div>
+
+                    </div>
+                </section>
+
+                <div class="content-layout">
+                    
+                    <main class="main-col">
+
+                        <section class="content-box">
+                            <div class="section-header">
+                                <i class="fa-solid fa-arrow-right"></i>
+                                <h3>AKTUALNE VIJESTI</h3>
+                            </div>
+                            
+                            <div class="news-list-wrapper">
+                                <div class="news-item">
+                                    <a href="view-more/odrzana-sekcija-elektronike/307" target="_self" class="news-image">
+                                        <img src="cimage/news/list/image-159.png" alt="Slika">
+                                    </a>
+                                    <div>
+                                        <h3 class="news-title"><a href="view-more/odrzana-sekcija-elektronike/307" target="_self">Održana sekcija Elektronike</a></h3>
+                                        <div class="news-text">Današnja radna subota za nas znači prvu sekciju Elektronike u ovoj školskoj godini. Nove šeme, simulacije, nova poznanstva. Stari osjećaj sreće i zadovoljstva.</div>
+                                        <p class="news-link"><a href="view-more/odrzana-sekcija-elektronike/307" target="_self">Opširnije...</a></p>
+                                    </div>
+                                </div>
+                                
+                                <div class="news-item">
+                                    <a href="view-more/u-susret-danu-ucitelja/306" target="_self" class="news-image">
+                                        <img src="cimage/news/list/image-158.png" alt="Slika">
+                                    </a>
+                                    <div>
+                                        <h3 class="news-title"><a href="view-more/u-susret-danu-ucitelja/306" target="_self">U susret Danu učitelja</a></h3>
+                                        <div class="news-text">"Ne uspijevam pronaći život u pustinji, reče mladić. Znam da postoji, ali ga ne uspijevam pronaći. Život privlači život, odgovori Alhemičar".(Paulo Coelho, "Alhemičar")</div>
+                                        <p class="news-link"><a href="view-more/u-susret-danu-ucitelja/306" target="_self">Opširnije...</a></p>
+                                    </div>
+                                </div>
+                                
+                                <div class="news-item">
+                                    <a href="view-more/citalacki-klub/305" target="_self" class="news-image">
+                                        <img src="cimage/news/list/image-157.png" alt="Slika">
+                                    </a>
+                                    <div>
+                                        <h3 class="news-title"><a href="view-more/citalacki-klub/305" target="_self">Čitalački klub</a></h3>
+                                        <div class="news-text">Kontinuiranim djelovanjem kroz i u ljubavi s knjigom, Čitalački klub  naše škole ukazuje na značaj relacije koju sačinjavaju dijete, čitalac i autor. Čitanje ne zahtijeva mnogo - tišinu, blagost, radost duha. Ono je priprema za dramu - život, radnju. Čitanja su ugodna, ...</div>
+                                        <p class="news-link"><a href="view-more/citalacki-klub/305" target="_self">Opširnije...</a></p>
+                                    </div>
+                                </div>
+                                
+                                <div class="news-item">
+                                    <a href="view-more/jos-jedno-prvo-mjesto-za-nasu-skolu-na-naucnoistrazivackom-sajmu/304" target="_self" class="news-image">
+                                        <img src="cimage/news/list/image-156.png" alt="Slika">
+                                    </a>
+                                    <div>
+                                        <h3 class="news-title"><a href="view-more/jos-jedno-prvo-mjesto-za-nasu-skolu-na-naucnoistrazivackom-sajmu/304" target="_self">Još jedno prvo mjesto za našu školu na naučno istraživačkom sajmu</a></h3>
+                                        <div class="news-text">Sinoć je u Richmond Park International School Tuzla završena još jedna Evropska noć istraživača, noć nauke, zabave i otkrića. Našu školu su predstavljali učenici: Kurtović Iman, Sinanović Sara, Delić Ajlin, Tanović Lejla, Nišić Emrah, Bećić Dženan, Mrakanović Ahmed, Mujčić Ajdin,...</div>
+                                        <p class="news-link"><a href="view-more/jos-jedno-prvo-mjesto-za-nasu-skolu-na-naucnoistrazivackom-sajmu/304" target="_self">Opširnije...</a></p>
+                                    </div>
+                                </div>
+                                
+                                <div class="news-item">
+                                    <a href="view-more/posjeta-sajmu-knjige/302" target="_self" class="news-image">
+                                        <img src="cimage/news/list/image-154.png" alt="Slika">
+                                    </a>
+                                    <div>
+                                        <h3 class="news-title"><a href="view-more/posjeta-sajmu-knjige/302" target="_self">Posjeta sajmu knjige</a></h3>
+                                        <div class="news-text">Danas smo dotaknuli knjigu posebnom, radosnom prisutnošću, srcem i dušom, dajući joj onu poziciju koju i zaslužuje. Knjiga je nezamjenjiv medij, utočište koje nam pospješuje razvoj svijesti, blagost kojoj se vraćamo. Sajam knjige je značajna manifestacija koju upot...</div>
+                                        <p class="news-link"><a href="view-more/posjeta-sajmu-knjige/302" target="_self">Opširnije...</a></p>
+                                    </div>
+                                </div>
+                                
+                                <div style="text-align: center; margin-top: 20px; font-weight: 600;">
+                                    <a href="#" style="color: var(--primary-blue); margin-right: 10px;">&laquo; Prethodna</a>
+                                    <span style="color: var(--dark-blue);">1</span> 
+                                    <a href="#" style="color: var(--primary-blue); margin-left: 10px;">2</a> ... 
+                                    <a href="#" style="color: var(--primary-blue); margin-left: 10px;">10</a>
+                                    <a href="#" style="color: var(--primary-blue); margin-left: 10px;">Sljedeća &raquo;</a>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="content-box">
+                            <div class="section-header">
+                                <i class="fa-solid fa-microphone-alt"></i>
+                                <h3>VIJESTI IZ NOVINARSKE SEKCIJE</h3>
+                            </div>
+                            
+                            <div class="news-list-wrapper">
+                                <div class="news-item">
+                                    <a href="view-more/vijest-iz-novinarske-1/165" target="_self" class="news-image">
+                                        <img src="cimage/news/list/image-165.png" alt="Slika">
+                                    </a>
+                                    <div>
+                                        <h3 class="news-title"><a href="view-more/vijest-iz-novinarske-1/165" target="_self">Novinarska vijest 1</a></h3>
+                                        <div class="news-text">Kratak opis prve novinarske vijesti...</div>
+                                        <p class="news-link"><a href="view-more/vijest-iz-novinarske-1/165" target="_self">Opširnije...</a></p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <a href="view-more/vijest-iz-novinarske-2/166" target="_self" class="news-image">
+                                        <img src="cimage/news/list/image-166.png" alt="Slika">
+                                    </a>
+                                    <div>
+                                        <h3 class="news-title"><a href="view-more/vijest-iz-novinarske-2/166" target="_self">Novinarska vijest 2</a></h3>
+                                        <div class="news-text">Kratak opis druge novinarske vijesti...</div>
+                                        <p class="news-link"><a href="view-more/vijest-iz-novinarske-2/166" target="_self">Opširnije...</a></p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <a href="view-more/vijest-iz-novinarske-3/167" target="_self" class="news-image">
+                                        <img src="cimage/news/list/image-167.png" alt="Slika">
+                                    </a>
+                                    <div>
+                                        <h3 class="news-title"><a href="view-more/vijest-iz-novinarske-3/167" target="_self">Novinarska vijest 3</a></h3>
+                                        <div class="news-text">Kratak opis treće novinarske vijesti...</div>
+                                        <p class="news-link"><a href="view-more/vijest-iz-novinarske-3/167" target="_self">Opširnije...</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+
+                        <section class="content-box">
+                            <div class="section-header">
+                                <i class="fa-solid fa-video"></i>
+                                <h3>ŠKOLSKI VIDEI</h3>
+                            </div>
+                            
+                            <div class="video-embed">
+                                <h4>MOJ NASTAVNIK, MOJ UZOR</h4>
+                                <iframe src="https://www.youtube.com/embed/1_93SudUkxw" allowfullscreen></iframe>
+                            </div>
+                            
+                            <div class="video-embed">
+                                <h4>GOSTOVANJE NA RTVTK</h4>
+                                <iframe src="https://www.youtube.com/embed/placeholder_url" allowfullscreen></iframe> 
+                            </div>
+                        </section>
+
+                    </main>
+
+                    <aside class="sidebar-col">
+                        <section class="content-box">
+                            <div class="section-header">
+                                <i class="fa-brands fa-facebook-f"></i>
+                                <h3>FACEBOOK FEED</h3>
+                            </div>
+                            
+                            <div class="facebook-embed" style="margin: -20px;">
+                                <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FETSTZ&amp;tabs=timeline&amp;width=500&amp;height=1000&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=true&amp;show_facepile=true&amp;appId" width="100%" height="800px" style="border:none;overflow:hidden;" scrolling="no" frameborder="0"></iframe>
+                            </div>
+                        </section>
+                    </aside>
+                </div>
+                
+                <div class="secondary-content-layout">
+
+                    <section class="content-box">
+                        <div class="section-header">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <h3>MINISTARSTVO OBRAZOVANJA I NAUKE TK</h3>
+                        </div>
+                        <div class="ministarstvo-block">
+                            <div class="ministarstvo-text">
+                                <div>Ministarstvo obrazovanja i nauke Tuzlanskog kantona...</div>
+                            </div>
+                            <div>
+                                <img src="cimage/image-28.png" alt="Slika Ministarstva" />
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-box">
+                        <div class="section-header">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <h3>PROJEKTI I SARADNJA</h3>
+                        </div>
+                        <div class="link-grid">
+                            <a href="link-do-projekta-1">PROJEKAT 1</a>
+                            <a href="link-do-projekta-2">PROJEKAT 2</a>
+                            <a href="link-do-projekta-3">PROJEKAT 3</a>
+                            <a href="link-do-projekta-4">PROJEKAT 4</a>
+                            <a href="link-do-projekta-5">PROJEKAT 5</a>
+                            <a href="link-do-projekta-6">PROJEKAT 6</a>
+                        </div>
+                    </section>
+                    
+                    <section class="content-box">
+                        <div class="section-header">
+                            <i class="fa-solid fa-calendar-alt"></i>
+                            <h3>RASPORED I PROMJENE</h3>
+                        </div>
+                        <div class="link-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                            <a href="link-do-promjene-1">RASPORED PROMJENA</a>
+                            <a href="link-do-promjene-2">TERMINI ODRŽAVANJA</a>
+                            <a href="link-do-promjene-3">ISPITI</a>
+                        </div>
+                    </section>
+                    
+                    <section class="content-box">
+                        <div class="section-header">
+                            <i class="fa-solid fa-tools"></i>
+                            <h3>ZAŠTO ETS? - ODSJECI I ZANIMANJA</h3>
+                        </div>
+                        <div class="zanimanja-grid">
+                            <a class="zanimanja-link" href="link-do-teme-1">
+                                <img src="cimage/image-29.png" alt="Računarski tehničar" />
+                                <span>RAČUNARSKI TEHNIČAR</span>
+                            </a>
+                            <a class="zanimanja-link" href="link-do-teme-2">
+                                <img src="cimage/image-30.png" alt="Elektrotehničar računarstva i informatike" />
+                                <span>ELEKTROTEHNIČAR RAČUNARSTVA I INFORMATIKE</span>
+                            </a>
+                            <a class="zanimanja-link" href="link-do-teme-3">
+                                <img src="cimage/image-31.png" alt="Elektrotehničar energetike" />
+                                <span>ELEKTROTEHNIČAR ENERGETIKE</span>
+                            </a>
+                            <a class="zanimanja-link" href="link-do-teme-4">
+                                <img src="cimage/image-32.png" alt="Elektrotehničar elektronike" />
+                                <span>ELEKTROTEHNIČAR ELEKTRONIKE</span>
+                            </a>
+                        </div>
+                    </section>
+                    
+                    <section class="content-box">
+                        <div class="section-header">
+                            <i class="fa-solid fa-bullhorn"></i>
+                            <h3>OBAVIJESTI I MATURSKI RADOVI</h3>
+                        </div>
+                        <ul class="obavijesti-list">
+                            <li>
+                                <a href="view-more/obavijest-1/170">
+                                    <span class="title">Obavijest 1</span>
+                                    <span class="date">20.09.2023 10:00</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="view-more/obavijest-2/171">
+                                    <span class="title">Maturski radovi - Tema 2</span>
+                                    <span class="date">15.09.2023 11:30</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="view-more/obavijest-3/172">
+                                    <span class="title">Obavijest 3</span>
+                                    <span class="date">10.09.2023 09:00</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="content-box">
+                        <div class="section-header">
+                            <i class="fa-solid fa-map-marker-alt"></i>
+                            <h3>KONTAKT</h3>
+                        </div>
+                        <div class="kontakt-block">
+                            <div class="kontakt-info">
+                                <p><i class="fa-solid fa-location-dot"></i>Adresa: Rudarska 7, Tuzla</p>
+                                <p><i class="fa-solid fa-phone"></i>Telefon: +387 35 255 122</p>
+                                <p><i class="fa-solid fa-envelope"></i>Email: ets.tuzla@montk.gov.ba</p>
+                            </div>
+                            <div class="kontakt-map">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2806.9634960351744!2d18.672323315582928!3d44.53859717910191!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475f463c20c0a96f%3A0xf650d53c7c7f7637!2sElektrotehni%C4%8Dka%20%C5%A1kola%20Tuzla!5e0!3m2!1sen!2sba!4v1624446400080!5m2!1sen!2sba" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section class="content-box">
+                        <div class="section-header">
+                            <i class="fa-solid fa-handshake"></i>
+                            <h3>PARTNERI</h3>
+                        </div>
+                        <div class="partneri-grid">
+                            <img src="cimage/image-33.png" alt="Partner 1" />
+                            <img src="cimage/image-34.png" alt="Partner 2" />
+                            <img src="cimage/image-35.png" alt="Partner 3" />
+                            <img src="cimage/image-36.png" alt="Partner 4" />
+                        </div>
+                    </section>
+
+
+                </div>
+                </div>
+
+            <footer class="footer">
+                <div class="container">
+                    <p>&copy; Elektrotehnička škola Tuzla 2024. Sva prava zadržana. Modernizirani dizajn 2024.</p>
+                </div>
+            </footer>
+            </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Dark Mode Funkcionalnost
+            const toggleButton = document.getElementById('dark-mode-toggle');
+            const body = document.body;
+            const icon = toggleButton.querySelector('i');
+            
+            // Provjeri localStorage za spremljenu temu
+            const currentTheme = localStorage.getItem('theme');
+
+            if (currentTheme === 'dark') {
+                body.classList.add('dark-mode');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+
+            toggleButton.addEventListener('click', function() {
+                // Prebaci temu
+                body.classList.toggle('dark-mode');
+
+                // Ažuriraj ikonu
+                if (body.classList.contains('dark-mode')) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'dark'); // Zapamti izbor
+                } else {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'light'); // Zapamti izbor
+                }
+            });
+
+            // 2. Navigacijski JavaScript (za sub-menije na mobilnom)
+            const navItems = document.querySelectorAll('.nav-list > li');
+            navItems.forEach(item => {
+                const subMenu = item.querySelector('.sub-menu');
+                if (subMenu) {
+                    item.querySelector('a').addEventListener('click', function(e) {
+                        if (window.innerWidth <= 992) {
+                            // Spriječi otvaranje linka, otvori/zatvori sub-meni
+                            e.preventDefault();
+                            // Zatvori sve ostale otvorene sub-menije
+                            navItems.forEach(otherItem => {
+                                const otherSubMenu = otherItem.querySelector('.sub-menu');
+                                if (otherSubMenu && otherItem !== item) {
+                                    otherSubMenu.style.display = 'none';
+                                }
+                            });
+                            subMenu.style.display = subMenu.style.display === 'block' ? 'none' : 'block';
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
